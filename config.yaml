@@ -1,0 +1,23 @@
+# Smart Traffic Light Configuration
+
+camera:
+  device_id: 0
+  width: 640
+  height: 480
+
+detection:
+  model_path: "yolov8n.pt"  # Nano version for speed, especially on Pi
+  confidence_threshold: 0.5
+  classes: [2, 3, 5, 7] # 2: car, 3: motorcycle, 5: bus, 7: truck (COCO dataset)
+
+traffic_logic:
+  min_green_time: 10          # Seconds
+  max_green_time: 60          # Seconds
+  yellow_time: 3              # Seconds
+  density_threshold_high: 10  # Vehicles count to trigger max green
+  density_threshold_low: 2    # Vehicles count to keep min green
+
+hardware:
+  enabled: true              # true = envoyer les commandes à l'ESP32 via série
+  port: "COM3"               # Vérifier dans le Gestionnaire de Périphériques (ex: COM3, COM4...)
+  baudrate: 115200           # ESP32 utilise 115200 (pas 9600)
